@@ -1,0 +1,37 @@
+:root{--zee-cover:url("assets/tower-bridge.webp");--zee-accent:#8bebf6;--zee-border:#2c424d}
+:root[data-zee-theme="wharf"]{--zee-cover:url("assets/canary-wharf.webp");--zee-accent:#bda6ff;--zee-border:#403a61}
+:root[data-zee-theme="ace"]{--zee-cover:url("assets/ace-night.webp");--zee-accent:#ffce98;--zee-border:#534236}
+body.zee-app,body.zee-drive{background:#05070a;color:#f7f9fc}
+.zee-app aside{background:#090d13;border-color:#202a36}
+.zee-app .hero{background-image:linear-gradient(90deg,rgba(3,6,10,.96) 0%,rgba(3,6,10,.77) 38%,rgba(3,6,10,.18) 78%),linear-gradient(0deg,rgba(3,6,10,.75),transparent 45%),var(--zee-cover);background-size:cover;background-position:center,right center,right center;border-color:var(--zee-border);box-shadow:0 16px 40px #0005;min-height:350px}
+.zee-app .hero h1{text-shadow:0 3px 16px #0009}
+.zee-app .hero p{color:#d1dce8;text-shadow:0 1px 6px #000;max-width:440px}
+.zee-app .hero .eyebrow{color:var(--zee-accent)}
+.zee-theme-picker{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.zee-theme-picker button{font-size:12px;padding:9px 10px;color:#e9f1f9;background:#0a1019e8;border:1px solid #4c6071;border-radius:8px;font-weight:650}
+.zee-theme-picker button[aria-pressed="true"]{border-color:var(--zee-accent);color:var(--zee-accent);background:#15232de8}
+.zee-art-note{display:block;color:#c2d0df;font-size:11px;margin-top:8px}
+.zee-app .panel,.zee-app article{background:#101721;border-color:#273440}
+.zee-app .home-arcade{background:linear-gradient(120deg,#20213a,#101821);border-color:#403c56}
+.zee-drive .frame{background:#06090d;border-color:#313a44}
+.zee-drive .frame .canvas,.zee-drive .frame .top{background:#080d14}
+.zee-drive .frame .top{box-shadow:0 5px 8px #080d14}
+.zee-drive .rail{background:#0b111a;border-color:#25303e}
+.zee-drive .frame .tile{background:linear-gradient(145deg,#182635,#101821);border-color:#2c4050}
+.zee-drive .frame .tile span{color:var(--zee-accent)}
+.zee-drive .frame .tile.red span{color:#ff777d}.zee-drive .frame .tile.violet span{color:#c4b4ff}
+.zee-night-banner{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;min-height:clamp(112px,21cqw,190px);padding:16px 18px;margin:0 0 15px;border-radius:14px;border:1px solid var(--zee-border);background-image:linear-gradient(90deg,#020508e8 0%,#0205088c 40%,#02050812 85%),linear-gradient(0deg,#020508a8,transparent 70%),var(--zee-cover);background-size:cover;background-position:center,right center,right center}
+.zee-night-banner h2{font-size:clamp(21px,3.3cqw,31px);margin:0;color:#fff;text-shadow:0 2px 8px #000}
+.zee-night-banner p{margin:4px 0 0;color:#dbe4f1;font-size:13px;text-shadow:0 2px 6px #000}
+.zee-scene-button{color:#eaf6ff;background:#0a121ced;border-color:#547188;font-weight:650;font-size:13px;white-space:nowrap;padding:10px 12px}
+.zee-scene-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.zee-scene-card{min-height:150px;display:flex;align-items:flex-end;text-align:left;overflow-wrap:anywhere;padding:12px;border:1px solid #425363;border-radius:12px;color:#fff;background-image:linear-gradient(0deg,#020508f5,transparent 70%),var(--scene);background-size:cover;background-position:center;font-weight:750;text-shadow:0 2px 6px #000}
+.zee-scene-card[data-theme-choice="tower"]{--scene:url("assets/tower-bridge.webp")}
+.zee-scene-card[data-theme-choice="wharf"]{--scene:url("assets/canary-wharf.webp")}
+.zee-scene-card[data-theme-choice="ace"]{--scene:url("assets/ace-night.webp")}
+.zee-scene-card[aria-pressed="true"]{border:2px solid var(--zee-accent);color:#fff;background-image:linear-gradient(0deg,#020508f5,transparent 70%),var(--scene);background-color:#0b1017}
+.zee-scene-card[aria-pressed="true"] span::after{content:" ✓";color:var(--zee-accent)}
+.zee-drive .arcade-card{background:linear-gradient(155deg,#1a2332,#0c131c)}
+.zee-drive #locked,.zee-drive #audioDock{background-image:none}
+@media(max-width:650px){.zee-app .hero{min-height:0;padding:24px 18px;background-position:center,right center,63% center;background-image:linear-gradient(90deg,#03060ae8,#03060a75),linear-gradient(0deg,#03060ad9,transparent 60%),var(--zee-cover)}.zee-app .hero h1{font-size:clamp(34px,9vw,48px)}.zee-theme-picker{margin-top:15px}.zee-theme-picker button{padding:8px;font-size:11px}.zee-app .hero button,.zee-app .hero a{margin-bottom:4px}}
+@container (max-width:730px){.zee-scene-gallery{grid-template-columns:1fr}.zee-scene-card{min-height:110px}.zee-night-banner{padding:12px;gap:6px}.zee-night-banner .zee-scene-button{font-size:11px;padding:8px 10px}}

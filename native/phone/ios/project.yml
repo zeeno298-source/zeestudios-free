@@ -1,0 +1,19 @@
+name: ZeeStudios
+options:
+  bundleIdPrefix: com.zeestudios
+targets:
+  ZeeStudios:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+      - path: ../shared/arcade
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zeestudios.studio
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.6"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: ZeeStudios
