@@ -35,6 +35,7 @@ jobs:
           path: native/phone/android/arcade/build/outputs/apk/debug/*.apk
           if-no-files-found: error
   ios:
+    if: github.ref != 'refs/heads/zeestudios-android-test'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
