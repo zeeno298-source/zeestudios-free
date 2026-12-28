@@ -10,10 +10,24 @@ targets:
       - path: Sources
       - path: ../shared/arcade
         type: folder
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: ZeeStudios
+        UIBackgroundModes:
+          - audio
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            CPTemplateApplicationSceneSessionRoleApplication:
+              - UISceneConfigurationName: CarPlay
+                UISceneClassName: CPTemplateApplicationScene
+                UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate"
+    entitlements:
+      path: ZeeStudios.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zeestudios.studio
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "0.6"
+        MARKETING_VERSION: "0.7"
         CURRENT_PROJECT_VERSION: "1"
-        INFOPLIST_KEY_CFBundleDisplayName: ZeeStudios
