@@ -57,6 +57,7 @@ struct LibraryView: View {
                     NavigationLink("Open authorised stream player") { StreamView() }
                 }
                 Section("Music and web") {
+                    NavigationLink("CarPlay audio library") { ZeeAudioLibraryView() }
                     Link("YouTube Music", destination: URL(string: "https://music.youtube.com")!)
                     NavigationLink("ZeeStudios Browser") { BrowserLauncher() }
                 }
@@ -78,7 +79,7 @@ struct LibraryView: View {
                     }
                 }
                 Section("Vehicle support") {
-                    Text("CarPlay integration requires a video entitlement and compatible hardware. This phone starter does not connect to CarPlay.")
+                    Text("CarPlay audio requires Apple approval and a signed build. Video and games remain on the phone in this test.")
                 }
             }.navigationTitle("ZeeStudios")
             .toolbar { EditButton() }
