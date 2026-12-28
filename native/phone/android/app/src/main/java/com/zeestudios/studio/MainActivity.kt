@@ -75,7 +75,7 @@ class MainActivity : Activity() {
     }
     private fun launch(type: Class<*>) { startActivity(Intent(this, type)) }
     private fun render() {
-        val scroll = ScrollView(this).apply { setBackgroundColor(background); isFillViewport = true }
+        val scroll = ScrollView(this).apply { setBackgroundColor(this@MainActivity.background); isFillViewport = true }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
