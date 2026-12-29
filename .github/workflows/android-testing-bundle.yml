@@ -1,0 +1,55 @@
+name: ZeeStudios Android testing bundle
+on:
+  workflow_dispatch:
+  push:
+    branches: [zeestudios-combined-vehicle]
+    paths:
+      - 'native/phone/android/**'
+      - '.github/workflows/android-testing-bundle.yml'
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: gradle -p native/phone/android :app:bundleRelease
+      - name: Sign with existing Play upload key when configured
+        env:
+          KEYSTORE_B64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.PLAY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          set -eu
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "Upload key secrets are missing. No signed Play bundle will be published."
+            exit 0
+          fi
+          umask 077
+          KEYFILE="$RUNNER_TEMP/play-upload.jks"
+          trap 'rm -f "$KEYFILE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYFILE"
+          mkdir -p signed
+          jarsigner -keystore "$KEYFILE" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -signedjar signed/ZeeStudios-testing.aab native/phone/android/app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+          jarsigner -verify signed/ZeeStudios-testing.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeeStudios-unsigned-bundle
+          path: native/phone/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeeStudios-signed-testing-bundle
+          path: signed/*.aab
+          if-no-files-found: ignore
