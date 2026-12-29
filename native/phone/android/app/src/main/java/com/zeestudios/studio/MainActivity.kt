@@ -150,7 +150,12 @@ class MainActivity : Activity() {
             android.app.AlertDialog.Builder(this)
                 .setTitle("Privacy information")
                 .setMessage("Saved video IDs stay on this device. YouTube, websites and stream providers receive network information when you connect. Their privacy policies apply. This build has no ZeeStudios account or payment collection.")
-                .setPositiveButton("Close", null).show()
+                .setPositiveButton("Close", null)
+                .setNeutralButton("View privacy policy") { _, _ ->
+                    val url = Uri.parse("https://zeeno298-source.github.io/zeestudios-free/privacy-policy.html")
+                    try { startActivity(Intent(Intent.ACTION_VIEW, url)) }
+                    catch (_: Exception) { Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show() }
+                }.show()
         }
         label(root, "ZeeStudios  /  Android test", 12f, muted)
     }
