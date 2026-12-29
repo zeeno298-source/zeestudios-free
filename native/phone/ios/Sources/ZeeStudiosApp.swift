@@ -78,7 +78,7 @@ struct LibraryView: View {
                     }
                 }
                 Section("Vehicle support") {
-                    Text("CarPlay integration requires a video entitlement and compatible hardware. This phone starter does not connect to CarPlay.")
+                    NavigationLink("CarPlay video library") { VehicleLibraryView() }
                 }
             }.navigationTitle("ZeeStudios")
             .toolbar { EditButton() }

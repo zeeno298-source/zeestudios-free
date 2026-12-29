@@ -1,9 +1,12 @@
-# ZeeStudios native test release 0.6
+# ZeeStudios combined native builds
 
-The native phone media app and dedicated Android game candidate use the London artwork and the three bundled offline Arcade games. The Android Arcade package uses the Android Auto parked-game declaration; Android 15+ and compatible host required. Do not declare the mixed media app as a game. Neither phone app has Apple CarPlay integration. This source is for verification, not an approved store release.
+Each platform has one phone app with its vehicle entry point. The Android app includes the phone library, browser, Arcade and video player. The iOS app includes the phone library, browser, Arcade and a CarPlay video scene.
 
-## Build
-Android Studio, JDK 17, Android SDK 36 and Gradle 8.11.1: open phone/android and run gradle :app:assembleDebug :arcade:assembleDebug. On Mac, install XcodeGen, run xcodegen in phone/ios then build with Xcode. The GitHub Actions workflow produces debug/simulator artifacts only, not store-signed releases.
+## Android
+Build with JDK 17, Android SDK 36 and Gradle 8.11.1 using `gradle -p native/phone/android :app:assembleDebug`. The Android Auto entry is the parked video activity in the same package. Android 15+ and a compatible host are required. Real vehicle testing may require installation through a trusted Google Play testing track. Add a direct authorised HTTPS video or HLS stream in the player. YouTube embeds remain phone-only. Google controls parked availability. The separate legacy arcade module is no longer included in the build. Arcade remains available on the phone; Android Auto games within a video-category app require further category and policy validation.
 
-## Before submission
-Verify builds, device playback (YouTube provider restrictions apply), game persistence, permissions, current target SDK and store policy. Test Zee Arcade on Android Auto head unit emulator and actual compatible vehicle, with automatic host motion restriction. Finish privacy and support information, trademark review, device screenshots, app identifiers, signing and developer accounts. Current native phone release does not include web playlist sharing; do not advertise it. No paid subscriptions or analytics. Native car video and Apple entitlement remain separate work.
+## iOS
+Generate the Xcode project with XcodeGen in `native/phone/ios`. Use an SDK containing the iOS 26.4 CarPlay playback APIs. In the Apple Developer account request the CarPlay Video App entitlement, configure the App ID and signing profile, and select the correct team in Xcode. The entitlement file alone does not grant access. Video requires a compatible host and is parked-only. On iPhone add authorised direct HTTPS video or HLS URLs under Vehicle support → CarPlay video library. YouTube embeds cannot be passed to AVPlayer. CarPlay video support varies by OS and host; Apple's current video sample targets iOS 27.3 and later. The video entitlement cannot be combined with other CarPlay entitlements on iOS 26.3 and later.
+
+## Verification
+The workflow creates one Android debug APK and one iOS simulator archive. These are test artefacts, not store-signed releases. Test the CarPlay scene and video playback on a supported device and the Android Auto entry on the Desktop Head Unit and a compatible host. Validate store category rules, playback, motion restrictions, entitlement approval and signing before distribution. The web app remains a separate web experience.

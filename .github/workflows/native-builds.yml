@@ -16,23 +16,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-36 build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - run: gradle -p native/phone/android :app:assembleDebug :arcade:assembleDebug
+      - run: gradle -p native/phone/android :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: ZeeStudios-Android-debug
           path: native/phone/android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ZeeArcade-Android-debug
-          path: native/phone/android/arcade/build/outputs/apk/debug/*.apk
           if-no-files-found: error
   ios:
     runs-on: macos-latest

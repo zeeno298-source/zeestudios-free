@@ -67,9 +67,16 @@ public final class StudioActivity extends Activity {
                 url.setError("Use a direct HTTPS video or HLS URL you are authorised to play.");
                 return;
             }
+            getSharedPreferences("vehicle_library", MODE_PRIVATE).edit().putString("last_stream", value).apply();
             source = value; position = 0; showPlayer();
         });
         root.addView(play);
+        String saved = getSharedPreferences("vehicle_library", MODE_PRIVATE).getString("last_stream", "");
+        if (validSource(saved)) {
+            Button resume = new Button(this); resume.setText("Play saved stream");
+            resume.setOnClickListener(v -> { source = saved; position = 0; showPlayer(); });
+            root.addView(resume);
+        }
         Button demo = new Button(this); demo.setText("Play bundled demo video");
         demo.setOnClickListener(v -> {
             source = "android.resource://" + getPackageName() + "/" + R.raw.studio_ident;
