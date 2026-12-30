@@ -76,3 +76,5 @@ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll();});
 window.zeeSuspend=stopAll;
 document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("select,input,textarea"))return;const all=[...document.querySelectorAll("#"+current+" button:not(:disabled),#"+current+" select:not(:disabled)")].filter(x=>x.getClientRects().length);if(!all.length)return;if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();const i=all.indexOf(document.activeElement),step=["ArrowLeft","ArrowUp"].includes(e.key)?-1:1;all[i<0?(step>0?0:all.length-1):(i+step+all.length)%all.length].focus();}else if(e.key==="Escape"&&current!=="arcade"){e.preventDefault();show("arcade");}});
+window.zeeBack=()=>{if(current==="arcade")return false;show("arcade");return true;};
+show("arcade");

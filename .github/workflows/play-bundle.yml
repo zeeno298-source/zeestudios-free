@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/play-bundle.yml'
       - 'native/phone/android/**'
+      - 'native/phone/shared/arcade/**'
 permissions:
   contents: read
 jobs:
@@ -23,9 +24,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - run: gradle -p native/phone/android :app:bundleRelease
+      - run: node native/phone/android/autoTest/tests/arcade.test.cjs
+      - run: gradle -p native/phone/android :autoTest:bundleRelease :autoTest:assembleDebug :autoTest:lintRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: ZeeStudios-Play-unsigned
-          path: native/phone/android/app/build/outputs/bundle/release/*.aab
+          name: ZeeStudios-AndroidAuto-Play-unsigned
+          path: native/phone/android/autoTest/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeeStudios-AndroidAuto-debug
+          path: native/phone/android/autoTest/build/outputs/apk/debug/*.apk
           if-no-files-found: error
