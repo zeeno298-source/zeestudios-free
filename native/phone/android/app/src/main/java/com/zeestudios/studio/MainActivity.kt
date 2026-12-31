@@ -118,6 +118,6 @@ class MainActivity : Activity() {
                     .setPositiveButton("Close", null).show()
             }
         })
-        label("CarPlay integration is not included in this build.", 14f)
+        label("Android Auto · parked video requires a compatible host.", 14f)
     }
 }
